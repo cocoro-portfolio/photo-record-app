@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>写真記録</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+   
+    <body>
+        <h2>写真記録</h2>
+
+        <input type="file" id="photo">
+        <br><br>
+
+        <input type="text" id="comment" placeholder="コメントを書く">
+        <br><br>
+
+        <button id="add">追加</button>
+        <ul id="list"></ul>
+    
+
+        <script>
+
+           function readImageAsBase64(file){
+                return new Promise((resolve) =>{
+                    const reader = new FileReader();
+                    reader.onload = () =>resolve(reader.result);
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            function renderList(){
+                list.innerHTML = "";
+                records.forEach((record,index) => {
+                const li = document.createElement("li");
+
+
+                //日付を表示
+                const dateP = document.createElement("p");
+                dateP.textContent = record.date;
+                dateP.classList.add("date");
+                li.appendChild(dateP);
+
+
+                //画像を表示
+                if(record.image){
+                    const img = document.createElement("img");
+                    img.src = record.image;
+                    img.style.width = "150px";
+                    li.appendChild(img);
+                }
+
+                //コメント表示
+                const p = document.createElement("p");
+                p.textContent = record.text;
+                li.appendChild(p);
+
+                //削除ボタンをつくる
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "削除";
+
+                //クリックしたらliを消す
+                deleteBtn.addEventListener("click",()=>{
+                    records.splice(index,1); //データ削除
+                    localStorage.setItem("records", JSON.stringify(records));
+                    renderList();
+                });
+
+                li.appendChild(deleteBtn);
+
+                list.appendChild(li);
+            });
+            };
+
+            const photo = document.getElementById("photo");
+            const comment = document.getElementById("comment");
+            const addBtn = document.getElementById("add");
+            const list = document.getElementById("list");
+        
+            let records = [];
+
+            const saved = localStorage.getItem("records");
+            if(saved){
+            records = JSON.parse(saved);
+            renderList();
+            };
+
+            addBtn.addEventListener("click", async ()=>{
+                if(!comment.value && photo.files.length === 0){
+                    alert("写真かコメントを入力してください");
+                    return;
+                }
+                
+                let imageBase64 = "";
+
+                if (photo.files.length > 0){
+                    imageBase64 = await readImageAsBase64(photo.files[0]);
+                }
+
+                const today = new Date();
+                const record = {
+                    image: imageBase64,
+                    text: comment.value,
+                    date: today.toLocaleDateString("ja-JP"),
+                    dateObj: today.getTime()
+                };
+                
+                records.push(record);
+               
+              
+                // 日付で並び替え
+                records.sort((a, b) => new Date(a.dateObj) - new Date(b.dateObj));
+
+                //再描画
+                list.innerHTML = "";
+
+                renderList();
+
+
+                //　保存処理
+                localStorage.setItem("records",JSON.stringify(records));
+                
+                //　入力リセット
+                comment.value = "";
+                photo.value = "";
+            });
+
+       
+        </script>
+    </body>
+    
+</html>

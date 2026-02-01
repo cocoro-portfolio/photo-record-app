@@ -1,0 +1,84 @@
+body{
+
+font-family: sans-serif;
+    background: #f5f5f5;;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+input, button {
+    margin: 5px 0;
+    padding: 8px;
+}
+
+input[type="file"],
+input[type="text"]{
+    display: block;
+    margin-bottom: 10px;
+}
+
+input[type="text"]{
+    width: 300px;
+    padding: 8px;
+}
+
+/*マウスを乗せると反応ここから */
+button {
+    padding: 6px 12px;
+    border: none;
+    background: #4caf50;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+/*ここまで*/
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: white;
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    margin-bottom: 10px;
+    position: relative;
+}
+
+li img {
+    display: block;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+button.delete{
+    position:absolute;
+    right: 10px;
+    bottom: 10px;
+    background: #e53935;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 10px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+date {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 6px;
+}
